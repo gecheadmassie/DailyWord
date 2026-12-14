@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Word — key generator</title><meta name="robots" content="noindex">
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#fbf4e6;color:#2a1a12}
+h1{font-size:24px;color:#5b1220}button{font:inherit;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#5b1220;color:#fff;font-weight:600}
+label{display:block;font-weight:700;margin-top:16px}textarea{width:100%;font:14px monospace;padding:10px;border-radius:10px;border:2px solid #ead9bd;min-height:70px;box-sizing:border-box}
+.note{background:#fff3d6;border-radius:10px;padding:10px 14px;font-size:15px}.c{margin-top:6px;background:#d9a441;color:#2a1505}</style></head>
+<body><h1>Daily Word — key generator</h1>
+<p class="note">These keys are made on <b>your phone only</b>; nothing is sent anywhere. Do this <b>once</b>. Copy each value into the place shown, then close this page.</p>
+<button id="go">Generate keys</button>
+<div id="out" hidden>
+<label>1. VAPID_PUBLIC → GitHub secret <u>and</u> config.js</label><textarea id="pub" readonly></textarea><button class="c" data-c="pub">Copy</button>
+<label>2. VAPID_PRIVATE → GitHub secret only (keep secret!)</label><textarea id="priv" readonly></textarea><button class="c" data-c="priv">Copy</button>
+<label>3. ADMIN_TOKEN → GitHub secret <u>and</u> Cloudflare secret</label><textarea id="tok" readonly></textarea><button class="c" data-c="tok">Copy</button>
+<p class="note">Save these three somewhere private (for example your password manager or a private note) until setup is finished. If you lose them, just generate new ones and replace them everywhere.</p>
+</div>
+<script>
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+document.getElementById('go').onclick=async()=>{
+ const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ const raw=await crypto.subtle.exportKey('raw',k.publicKey),jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
+ document.getElementById('pub').value=b64u(raw);document.getElementById('priv').value=jwk.d;
+ document.getElementById('tok').value=b64u(crypto.getRandomValues(new Uint8Array(32)));
+ document.getElementById('out').hidden=false};
+document.addEventListener('click',async e=>{const id=e.target.dataset&&e.target.dataset.c;if(!id)return;const t=document.getElementById(id);t.select();
+ try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied ✓'}catch(_){document.execCommand('copy');e.target.textContent='Copied ✓'}});
+</script></body></html>
