@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="am" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ዕለታዊ ቃል — Daily Word</title>
 <meta name="claude:search" content="Daily Word (ዕለታዊ ቃል) is a bilingual Amharic and English daily Bible verse app with a short reflection for each day. Readers see today's verse, ask for another, share it, and save a phone wallpaper of the verse in one of four styles. Deep wine red with gold, cream and an Ethiopian tibeb border; installable on phones.">
@@ -13,8 +14,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ዕለታዊ ቃል">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="dw-serif-eth-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dw-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts shipped with the app, so Amharic shows on every phone, even offline */
+@font-face{font-family:"Noto Sans Ethiopic";font-weight:400;font-display:block;src:url(dw-sans-400.woff2) format("woff2");unicode-range:U+030E,U+1200-1399,U+2D80-2DDE,U+AB01-AB2E,U+1E7E0-1E7E6,U+1E7E8-1E7EB,U+1E7ED-1E7EE,U+1E7F0-1E7FE}
+@font-face{font-family:"Noto Sans Ethiopic";font-weight:500 600;font-display:block;src:url(dw-sans-600.woff2) format("woff2");unicode-range:U+030E,U+1200-1399,U+2D80-2DDE,U+AB01-AB2E,U+1E7E0-1E7E6,U+1E7E8-1E7EB,U+1E7ED-1E7EE,U+1E7F0-1E7FE}
+@font-face{font-family:"Noto Sans Ethiopic";font-weight:700 900;font-display:block;src:url(dw-sans-800.woff2) format("woff2");unicode-range:U+030E,U+1200-1399,U+2D80-2DDE,U+AB01-AB2E,U+1E7E0-1E7E6,U+1E7E8-1E7EB,U+1E7ED-1E7EE,U+1E7F0-1E7FE}
+@font-face{font-family:"Noto Serif Ethiopic";font-weight:400 900;font-display:block;src:url(dw-serif-eth-700.woff2) format("woff2");unicode-range:U+030E,U+1200-1399,U+2D80-2DDE,U+AB01-AB2E,U+1E7E0-1E7E6,U+1E7E8-1E7EB,U+1E7ED-1E7EE,U+1E7F0-1E7FE}
+@font-face{font-family:"Noto Serif";font-style:normal;font-weight:400 600;font-display:swap;src:url(dw-serif-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif";font-style:italic;font-weight:400 900;font-display:swap;src:url(dw-serif-400i.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif";font-style:normal;font-weight:700 900;font-display:swap;src:url(dw-serif-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf4e6,#160a0c);--card:light-dark(#fffaf0,#24131a);--ink:light-dark(#2a1a12,#f6ead8);--mute:light-dark(#6e5a4a,#c2ab95);--line:light-dark(#ead9bd,#3d2630);--wine:#5b1220;--wine2:#3a0a14;--gold:#d9a441;--gold2:#f0cf86}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -113,8 +124,68 @@ footer{padding:8px 16px calc(14px + env(safe-area-inset-bottom));text-align:cent
    <div class="card"><h3>iPhone</h3><ol><li>“Save wallpaper” → <b>Save Image</b> (ወይም ምስሉን ተጭነው ይያዙ → Save to Photos)</li><li>Photos → ምስሉን ይክፈቱ → <b>Share</b> → <b>Use as Wallpaper</b></li><li>Lock Screen / Home Screen ይምረጡ → <b>Add</b></li></ol></div>
    <div class="card"><h3>Android</h3><ol><li>“Save wallpaper” → ምስሉ በGallery/Photos ይቀመጣል</li><li>ምስሉን ይክፈቱ → <b>⋮</b> → <b>Set as wallpaper</b></li><li>Home screen, Lock screen ወይም ሁለቱንም ይምረጡ</li></ol></div>
   </div>
+  <details class="card credit" style="margin-top:14px"><summary>በየቀኑ ራሱ የሚቀየር ልጣፍ · Automatic daily wallpaper</summary>
+   <p style="font-size:15px;color:var(--ink)">የዕለቱ ጥቅስ በየጠዋቱ ራሱ ልጣፍዎ እንዲሆን፣ የስልክዎን Shortcuts (iPhone) ወይም MacroDroid (Android) ይጠቀሙ። ለእያንዳንዱ ቀን ምስል እዚህ አለ፦ · Each day of the month has a ready image at:</p>
+   <p style="font-size:14px;word-break:break-all;color:var(--ink)"><b id="wurl"></b></p>
+   <p style="font-size:14px">(1 = የወሩ 1ኛ ቀን … 31 · day of the month)</p>
+  </details>
  </section>
 
+ <style>
+ .rem{margin-top:30px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+ .rhead{background:radial-gradient(120% 120% at 0% 0%,#7a1a2c 0%,#5b1220 45%,#2b0710 100%);color:#fbf4e6;padding:22px 20px 18px;position:relative}
+ .rhead h2{font-size:26px;color:#f0cf86;padding-inline-end:70px}
+ .rhead p{margin:6px 0 0;color:#ead7bd;font-size:15px;padding-inline-end:70px}
+ .sw{position:absolute;top:22px;inset-inline-end:20px;width:60px;height:34px}
+ .sw input{opacity:0;width:100%;height:100%;margin:0;position:absolute;cursor:pointer;z-index:1}
+ .sw span{position:absolute;inset:0;border-radius:99px;background:#ffffff33;transition:background .2s}
+ .sw span::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+ .sw input:checked+span{background:var(--gold)}.sw input:checked+span::after{transform:translateX(26px)}
+ .sw input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+ .next{margin-top:16px;background:#ffffff14;border:1px solid #f0cf8640;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+ .next .ic{font-size:30px;line-height:1}
+ .next b{display:block;font-size:20px;color:#fff}.next span{font-size:14px;color:#ead7bd}
+ .tl{padding:6px 16px}
+ .ritem{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px dashed var(--line);cursor:pointer;width:100%;background:none;text-align:start;min-height:64px;border-radius:0}
+ .ritem:last-child{border-bottom:0}
+ .ritem i{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px light-dark(#f6e6c4,#3d2630)}
+ .ritem.p i{background:var(--wine)}
+ .ritem b{font-size:21px;font-weight:800;display:block;line-height:1.2}
+ .ritem small{font-size:14px;color:var(--mute)}
+ .chip2{font-size:13px;border-radius:99px;padding:3px 10px;background:light-dark(#f6e6c4,#3d2630);white-space:nowrap}
+ .ritem.p .chip2{background:var(--wine);color:#fff}
+ .rfoot{padding:4px 16px 18px}
+ .rfoot .acts{justify-content:flex-start;margin-top:8px}
+ .field{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-top:12px}
+ .field input{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font:inherit;font-size:17px;color:var(--ink)}
+ .seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+ .seg button{min-height:44px;border-radius:0;padding:0 12px;font-size:14px;background:transparent}
+ .seg button[aria-pressed=true]{background:var(--wine);color:#fff}
+ .nstat{padding:10px 14px;border-radius:12px;background:light-dark(#f3e6cf,#2e1a22);font-size:15px;margin-top:14px}
+ .nstat:empty{display:none}
+ .kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+ .kinds button{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px;min-height:84px;text-align:center;font-size:15px;line-height:1.35}
+ .kinds button[aria-pressed=true]{border-color:var(--wine);background:light-dark(#f8e9ea,#3a1720)}
+ .kinds b{display:block;font-size:24px}
+ .tbig{font-size:34px!important;font-weight:800;text-align:center;letter-spacing:1px}
+ .arow{display:flex;gap:12px;align-items:flex-start;margin-top:14px;text-align:start;cursor:pointer}
+ .arow input{width:26px;height:26px;accent-color:var(--wine);flex:none;margin-top:2px}
+ </style>
+ <section class="rem" id="notif">
+  <div class="rhead">
+   <h2>🔔 ማስታወሻዎቼ · My reminders</h2>
+   <p>ቃሉ ቀኑን ሙሉ አብሮዎት ይሁን። · Let the Word walk with you through the day.</p>
+   <label class="sw" title="On / Off"><input type="checkbox" id="non" aria-label="Reminders on or off"><span></span></label>
+   <div class="next" id="nnext"></div>
+  </div>
+  <div class="tl" id="nlist"></div>
+  <div class="rfoot">
+   <div class="acts"><button class="gold" id="nadd">＋ ሰዓት ጨምር · Add a time</button><button class="ghost" id="ntest">▶ ሙከራ · Try it</button><button class="ghost" id="nreset">↺ የተመከረ · Recommended</button></div>
+   <label class="field">ስምዎ (አማራጭ) · Your name (optional), for a personal greeting<input id="nname" maxlength="24" autocomplete="given-name" placeholder="ለምሳሌ፦ ሀና · e.g. Hana"></label>
+   <div class="field">ቋንቋ · Language<div class="seg" id="nlang"><button data-l="b">ሁለቱም · Both</button><button data-l="a">አማርኛ</button><button data-l="e">English</button></div></div>
+   <div class="nstat" id="nstat"></div>
+  </div>
+ </section>
  <section class="sec card">
   <label class="opt"><input type="checkbox" id="rand"> <span>መተግበሪያውን በከፈትኩ ቁጥር አዲስ ጥቅስ አሳየኝ · Show a new verse every time I open the app</span></label>
   <p class="sub" style="margin:8px 0 0">ካልተመረጠ፣ ቀኑን ሙሉ የዕለቱ ጥቅስ ይታያል። · If off, the day’s verse stays the same all day.</p>
@@ -133,9 +204,10 @@ footer{padding:8px 16px calc(14px + env(safe-area-inset-bottom));text-align:cent
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="config.js"></script>
+<script src="verses.js"></script>
 <script>
 {
-const VERSES=[{"ra": "መዝሙረ ዳዊት 23፥1", "re": "Psalms 23:1", "am": "እግዚአብሔር እረኛዬ ነው፥ የሚያሳጣኝም የለም።", "en": "The LORD is my shepherd; I shall not want.", "th": "trust", "aa": "ብቻዎን አይደሉም፤ አልተረሱምም። ዛሬ ያለዎትን አንድ በረከት አስበው ስለ እርሱ ያመስግኑ።", "ae": "You are not alone or forgotten. Today, name one blessing you already have and give thanks for it."}, {"ra": "መዝሙረ ዳዊት 46፥1", "re": "Psalms 46:1", "am": "አምላካችን መጠጊያችንና ኃይላችን፥ ባገኘን በታላቅ መከራም ረዳታችን ነው።", "en": "God is our refuge and strength, a very present help in trouble.", "th": "strength", "aa": "ችግር ሲመጣ መጀመሪያ ወደ እግዚአብሔር ይሩጡ። ከመጨነቅዎ በፊት ይጸልዩ።", "ae": "When trouble comes, run to God first, not last. Pray before you worry."}, {"ra": "መዝሙረ ዳዊት 121፥2", "re": "Psalms 121:2", "am": "ረዳቴ ሰማይና ምድርን ከሠራ ከእግዚአብሔር ዘንድ ነው።", "en": "My help cometh from the LORD, which made heaven and earth.", "th": "hope", "aa": "ረዳትዎ ከችግርዎ ይበልጣል። ዓይንዎን ከችግሩ አንሥተው ሰማይና ምድርን ወደ ሠራው ያቅኑ።", "ae": "Your help is bigger than your problem. Lift your eyes from the problem to the One who made heaven and earth."}, {"ra": "መዝሙረ ዳዊት 27፥1", "re": "Psalms 27:1", "am": "እግዚአብሔር ብርሃኔና መድኃኒቴ ነው፤ የሚያስፈራኝ ማን ነው? እግዚአብሔር የሕይወቴ መታመኛዋ ነው፤ የሚያስደነግጠኝ ማን ነው?", "en": "The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?", "th": "courage", "aa": "እግዚአብሔር ብርሃንዎ ሲሆን ፍርሃት ያንሳል። ሲያዘገዩት የነበረውን አንድ ነገር ዛሬ በድፍረት ይጀምሩ።", "ae": "Fear shrinks when God is your light. Take one brave step today that you have been putting off."}, {"ra": "መዝሙረ ዳዊት 37፥5", "re": "Psalms 37:5", "am": "መንገድህን ለእግዚአብሔር አደራ ስጥ፥ በእርሱም ታመን፥ እርሱም ያደርግልሃል።", "en": "Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.", "th": "trust", "aa": "ዕቅድዎን ለእግዚአብሔር አደራ ይስጡ፤ የእርስዎን ድርሻ በታማኝነት ይሥሩ፤ ውጤቱን ለእርሱ ይተዉ።", "ae": "Hand your plans to God, do your part faithfully, and leave the outcome to Him."}, {"ra": "መዝሙረ ዳዊት 119፥105", "re": "Psalms 119:105", "am": "ሕግህ ለእግሬ መብራት፥ ለመንገዴ ብርሃን ነው።", "en": "Thy word is a lamp unto my feet, and a light unto my path.", "th": "wisdom", "aa": "መንገዱን በሙሉ ማየት አያስፈልግዎትም፤ ቀጣዩን እርምጃ ብቻ። ዛሬ ከመወሰንዎ በፊት ጥቂት ጥቅሶችን ያንብቡ።", "ae": "You don’t need to see the whole road, only the next step. Read a few verses before you decide anything today."}, {"ra": "ምሳሌ 3፥5", "re": "Proverbs 3:5", "am": "በፍጹም ልብህ በእግዚአብሔር ታመን፥ በራስህም ማስተዋል አትደገፍ፤", "en": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "th": "trust", "aa": "የእኛ ማስተዋል ውሱን ነው፤ የእግዚአብሔር ግን አይደለም። ነገሩ ባይገባዎትም በእርሱ ይታመኑ።", "ae": "Our understanding is limited; God’s is not. When it doesn’t make sense, trust Him anyway."}, {"ra": "ምሳሌ 3፥6", "re": "Proverbs 3:6", "am": "በመንገድህ ሁሉ እርሱን እወቅ፥ እርሱም ጎዳናህን ያቀናልሃል።", "en": "In all thy ways acknowledge him, and he shall direct thy paths.", "th": "wisdom", "aa": "በትንሽ ውሳኔዎችም እግዚአብሔርን ያስቡ፦ በንግግርዎ፣ በሥራዎ፣ በገንዘብዎ፣ በጊዜዎ።", "ae": "Invite God into the small decisions too: your words, your work, your money, your time."}, {"ra": "ምሳሌ 16፥3", "re": "Proverbs 16:3", "am": "ሥራህን ለእግዚአብሔር አደራ ስጥ፥ አሳብህም ትጸናለች።", "en": "Commit thy works unto the LORD, and thy thoughts shall be established.", "th": "work", "aa": "የዛሬውን ሥራዎን በአጭር ጸሎት ይጀምሩ፤ ለእግዚአብሔር እንደሚሠሩ አድርገው ይሥሩት።", "ae": "Start today’s work with a short prayer, and do it as if you were doing it for the Lord."}, {"ra": "ምሳሌ 15፥1", "re": "Proverbs 15:1", "am": "የለዘበች መልስ ቍጣን ትመልሳለች ሸካራ ቃል ግን ቍጣን ታስነሣለች።", "en": "A soft answer turneth away wrath: but grievous words stir up anger.", "th": "peace", "aa": "በቁጣ ከመመለስዎ በፊት ቆም ይበሉ፤ ድምፅዎን ዝቅ ያድርጉ። የለዘበ ቃል ብዙ ጠብን ያበርዳል።", "ae": "Before you answer in anger, pause and soften your voice. Gentle words end many quarrels."}, {"ra": "ኤርምያስ 29፥11", "re": "Jeremiah 29:11", "am": "ለእናንተ የማስባትን አሳብ እኔ አውቃለሁ፤ ፍጻሜና ተስፋ እሰጣችሁ ዘንድ የሰላም አሳብ ነው እንጂ የክፉ ነገር አይደለም።", "en": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.", "th": "hope", "aa": "ታሪክዎ ገና አላለቀም። እግዚአብሔር ለእርስዎ ያለው አሳብ የሰላምና የተስፋ ነው።", "ae": "Your story is not over. God’s thoughts toward you are of peace and hope."}, {"ra": "ኢያሱ 1፥9", "re": "Joshua 1:9", "am": "በምትሄድበት ሁሉ አምላክህ እግዚአብሔር ከአንተ ጋር ነውና ጽና፥ አይዞህ፤ አትፍራ፥ አትደንግጥ ብዬ አላዘዝሁህምን?", "en": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", "th": "courage", "aa": "ድፍረት ፍርሃት አለመኖር አይደለም፤ እግዚአብሔር ከእርስዎ ጋር እንደሚሄድ ማወቅ ነው።", "ae": "Courage is not the absence of fear; it is knowing that God goes with you."}, {"ra": "መዝሙረ ዳዊት 118፥24", "re": "Psalms 118:24", "am": "እግዚአብሔር የሠራት ቀን ይህች ናት፤ ሐሤትን እናድርግ፥ በእርስዋም ደስ ይበለን።", "en": "This is the day which the LORD hath made; we will rejoice and be glad in it.", "th": "joy", "aa": "ዛሬ ስጦታ ነው። ደስታን ይምረጡ፤ ለሚያስፈልገውም ሰው ያካፍሉ።", "ae": "Today is a gift. Choose joy, and share it with someone who needs it."}, {"ra": "መዝሙረ ዳዊት 56፥3", "re": "Psalms 56:3", "am": "እኔ ግን ፈራሁ በአንተም ታመንሁ።", "en": "What time I am afraid, I will trust in thee.", "th": "courage", "aa": "መፍራት ሰዋዊ ነው። በዚያች ቅጽበት ፍርሃትዎን ወደ ጸሎት ይለውጡት።", "ae": "Feeling afraid is human. In that moment, turn your fear into a prayer."}, {"ra": "መዝሙረ ዳዊት 147፥3", "re": "Psalms 147:3", "am": "ልባቸውን የቈሰሉትን ይፈውሳል፥ ሕማማቸውንም ይጠግናል።", "en": "He healeth the broken in heart, and bindeth up their wounds.", "th": "comfort", "aa": "ሌሎች የማያዩትን ቁስል እግዚአብሔር ያያል። ዛሬ የተሰበረውን ልብዎን ወደ እርሱ ያምጡ።", "ae": "God sees the hurt that no one else sees. Bring Him your broken places today."}, {"ra": "ምሳሌ 17፥17", "re": "Proverbs 17:17", "am": "ወዳጅ በዘመኑ ሁሉ ይወድዳል፤ ወንድምም ለመከራ ይወለዳል።", "en": "A friend loveth at all times, and a brother is born for adversity.", "th": "love", "aa": "ከጎን የማይለይ ወዳጅ ይሁኑ። በችግር ውስጥ ያለን ሰው ዛሬ ይደውሉለት ወይም ይጠይቁት።", "ae": "Be the friend who stays. Call or visit someone who is going through a hard time."}, {"ra": "ማቴዎስ 5፥9", "re": "Matthew 5:9", "am": "የሚያስተራርቁ ብፁዓን ናቸው፥ የእግዚአብሔር ልጆች ይባላሉና።", "en": "Blessed are the peacemakers: for they shall be called the children of God.", "th": "peace", "aa": "በአካባቢዎ ጠብ ካለ፣ ሰላምን የሚያመጡት እርስዎ ይሁኑ።", "ae": "Where there is conflict around you, be the one who brings peace."}, {"ra": "ማቴዎስ 5፥8", "re": "Matthew 5:8", "am": "ልበ ንጹሖች ብፁዓን ናቸው፥ እግዚአብሔርን ያዩታልና።", "en": "Blessed are the pure in heart: for they shall see God.", "th": "wisdom", "aa": "ወደ ልብዎ የሚገባውን ይጠብቁ፦ የሚያዩትን፣ የሚሰሙትንና የሚያሰላስሉትን።", "ae": "Guard what enters your heart: what you watch, what you hear and what you dwell on."}, {"ra": "ማቴዎስ 6፥33", "re": "Matthew 6:33", "am": "ነገር ግን አስቀድማችሁ የእግዚአብሔርን መንግሥት ጽድቁንም ፈልጉ፥ ይህም ሁሉ ይጨመርላችኋል።", "en": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.", "th": "trust", "aa": "ዛሬ እግዚአብሔርን ያስቀድሙ፤ ሌላው ሁሉ በቦታው ይገኛል።", "ae": "Put God first today, and let everything else find its right place."}, {"ra": "ማቴዎስ 11፥28", "re": "Matthew 11:28", "am": "እናንተ ደካሞች ሸክማችሁ የከበደ ሁሉ፥ ወደ እኔ ኑ፥ እኔም አሳርፋችኋለሁ።", "en": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "th": "comfort", "aa": "ሁሉን ብቻዎን መሸከም የለብዎትም። ወደ እርሱ ይምጡ፤ ዕረፍትም ያገኛሉ።", "ae": "You don’t have to carry everything alone. Come to Him and rest."}, {"ra": "ሉቃስ 1፥37", "re": "Luke 1:37", "am": "ለእግዚአብሔር የሚሳነው ነገር የለምና።", "en": "For with God nothing shall be impossible.", "th": "hope", "aa": "ለእርስዎ የማይቻል የሚመስለው ለእግዚአብሔር የሚሳነው አይደለም። መጸለይዎን አያቋርጡ።", "ae": "What seems impossible to you is not impossible to God. Keep praying."}, {"ra": "ዮሐንስ 3፥16", "re": "John 3:16", "am": "በእርሱ የሚያምን ሁሉ የዘላለም ሕይወት እንዲኖረው እንጂ እንዳይጠፋ እግዚአብሔር አንድያ ልጁን እስኪሰጥ ድረስ ዓለሙን እንዲሁ ወዶአልና።", "en": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "th": "love", "aa": "እጅግ ይወደዳሉ። ይህ ፍቅር ዛሬ ሌሎችን በሚይዙበት መንገድ ይታይ።", "ae": "You are deeply loved. Let that love shape how you treat others today."}, {"ra": "ሮሜ 12፥12", "re": "Romans 12:12", "am": "በተስፋ ደስ ይበላችሁ፤ በመከራ ታገሡ፤ በጸሎት ጽኑ፤", "en": "Rejoicing in hope; patient in tribulation; continuing instant in prayer;", "th": "hope", "aa": "በመጠበቅ ጊዜ ተስፋ፣ በከባድ ቀናት ትዕግሥት፣ በሁሉም ጊዜ ጸሎት።", "ae": "Hope while you wait, patience in the hard days, and prayer all the way through."}, {"ra": "ሮሜ 12፥21", "re": "Romans 12:21", "am": "ክፉውን በመልካም አሸንፍ እንጂ በክፉ አትሸነፍ።", "en": "Be not overcome of evil, but overcome evil with good.", "th": "kindness", "aa": "በደልን በመልካም ይመልሱ። መልካም ከክፉ ይበረታል።", "ae": "Answer a wrong with a kindness. Good is stronger than evil."}, {"ra": "1ኛ ቆሮንቶስ 16፥14", "re": "1 Corinthians 16:14", "am": "በእናንተ ዘንድ ሁሉ በፍቅር ይሁን።", "en": "Let all your things be done with charity.", "th": "love", "aa": "ዛሬ በቤትም ሆነ በሥራ የሚያደርጉትን ሁሉ በፍቅር ያድርጉት።", "ae": "Whatever you do today, at home or at work, do it with love."}, {"ra": "ገላትያ 6፥2", "re": "Galatians 6:2", "am": "ከእናንተ እያንዳንዱ የአንዱን ሸክም ይሸከም እንዲሁም የክርስቶስን ሕግ ፈጽሙ።", "en": "Bear ye one another’s burdens, and so fulfil the law of Christ.", "th": "kindness", "aa": "ዙሪያዎን ይመልከቱ፤ ከባድ ሸክም የተሸከመ ማን ነው? በትንሹም ቢሆን እርዳታ ያቅርቡ።", "ae": "Look around: who is carrying a heavy load? Offer help, even in a small way."}, {"ra": "ፊልጵስዩስ 4፥13", "re": "Philippians 4:13", "am": "ኃይልን በሚሰጠኝ በክርስቶስ ሁሉን እችላለሁ።", "en": "I can do all things through Christ which strengtheneth me.", "th": "strength", "aa": "የእርስዎ ኃይል ሊያልቅ ይችላል፤ የእርሱ ግን አያልቅም። የዛሬውን ሥራ ከእርሱ ጋር ይጋፈጡ።", "ae": "Your strength may run out, but His does not. Face today’s task together with Him."}, {"ra": "ዕብራውያን 13፥8", "re": "Hebrews 13:8", "am": "ኢየሱስ ክርስቶስ ትናንትና ዛሬ እስከ ለዘላለምም ያው ነው።", "en": "Jesus Christ the same yesterday, and to day, and for ever.", "th": "trust", "aa": "ሰዎችና ዘመናት ይለዋወጣሉ፤ ኢየሱስ ግን አይለወጥም። ሕይወትዎን በሚጸናው ላይ ይገንቡ።", "ae": "People and seasons change, but Jesus does not. Build your life on what lasts."}, {"ra": "1ኛ ጴጥሮስ 5፥7", "re": "1 Peter 5:7", "am": "እርሱ ስለ እናንተ ያስባልና የሚያስጨንቃችሁን ሁሉ በእርሱ ላይ ጣሉት።", "en": "Casting all your care upon him; for he careth for you.", "th": "comfort", "aa": "ጭንቀቶችዎን አንድ በአንድ በጸሎት ይንገሩት፤ በእርሱም ዘንድ ይተዉአቸው።", "ae": "Name your worries one by one in prayer, and leave them with Him."}, {"ra": "1ኛ ዮሐንስ 4፥19", "re": "1 John 4:19", "am": "እርሱ አስቀድሞ ወዶናልና እኛ እንወደዋለን።", "en": "We love him, because he first loved us.", "th": "love", "aa": "እርሱ አስቀድሞ ስለወደደን እንወዳለን። ፍቅርን ለማይጠብቀው ሰው ያሳዩ።", "ae": "We love because He loved us first. Show love to someone who doesn’t expect it."}, {"ra": "1ኛ ዮሐንስ 4፥8", "re": "1 John 4:8", "am": "ፍቅር የሌለው እግዚአብሔርን አያውቅም፥ እግዚአብሔር ፍቅር ነውና።", "en": "He that loveth not knoweth not God; for God is love.", "th": "love", "aa": "ፍቅር እግዚአብሔርን እንደምናውቅ ግልጽ ምልክት ነው። ዛሬ ሥራዎ ይመስክረው።", "ae": "Love is the clearest sign that we know God. Let your actions show it today."}];
 const TH={trust:['እምነት','Trust'],strength:['ብርታት','Strength'],hope:['ተስፋ','Hope'],courage:['ድፍረት','Courage'],wisdom:['ጥበብ','Wisdom'],work:['ሥራ','Work'],peace:['ሰላም','Peace'],joy:['ደስታ','Joy'],comfort:['መጽናናት','Comfort'],love:['ፍቅር','Love'],kindness:['ቸርነት','Kindness']};
 const MON=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
 const $=id=>document.getElementById(id);
@@ -144,7 +216,7 @@ const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()
 function eth(dt){const y0=dt.getFullYear(),m0=dt.getMonth()+1,d0=dt.getDate(),a=Math.floor((14-m0)/12),Y=y0+4800-a,M=m0+12*a-3;
  const j=d0+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045,e=1723856,r=((j-e)%1461+1461)%1461,n=r%365+365*Math.floor(r/1460);
  return [4*Math.floor((j-e)/1461)+Math.floor(r/365)-Math.floor(r/1460),Math.floor(n/30)+1,n%30+1]}
-const dayIdx=()=>{const t=today();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY)%VERSES.length};
+const dayIdx=()=>dwDayIdx(new Date());
 let cur=dayIdx(),style=0;
 try{if(localStorage.getItem('dw-rand')==='1'){$('rand').checked=true;cur=Math.floor(Math.random()*VERSES.length)}const s=+localStorage.getItem('dw-style');if(s>=0&&s<4)style=s}catch(e){}
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3500)}
@@ -205,10 +277,80 @@ const ib=document.createElement('button');ib.className='inst';ib.hidden=true;ib.
 let swOk=false;const updIb=()=>{ib.hidden=standalone()||!(deferred||(isIOS&&swOk))};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;updIb()});
 window.addEventListener('appinstalled',()=>{deferred=null;updIb();toast('ተጭኗል! · Installed!')});
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{swOk=true;updIb()}).catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{swOk=true;updIb();nRender();if(NP.on)sync(false)}).catch(()=>{})}catch(e){}
 ib.onclick=()=>{if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;updIb()});return}
  $('mbox').innerHTML=`<h2 style="font-size:24px;margin-bottom:10px">በiPhone ላይ ይጫኑ · Install on iPhone</h2><ol style="text-align:start;padding-inline-start:22px;font-size:16px"><li>ይህን ገጽ በ<b>Safari</b> ይክፈቱ · Open in Safari</li><li><b>Share</b> ይጫኑ (አዲስ iOS: <b>⋯</b> → Share)</li><li>ወደ ታች → <b>Add to Home Screen</b></li><li><b>Add</b></li></ol><button class="gold" id="mclose">እሺ · OK</button>`;$('modal').hidden=false;$('mclose').onclick=()=>$('modal').hidden=true};
-show();
+
+/* ---------- deep links from notifications: #v12 = verse, #p3 = prayer ---------- */
+function prayerSheet(i){const p=PRAYERS[i],g=GREET[i];$('mbox').innerHTML=`<p style="font-size:44px;margin:0">🙏</p><h2 style="font-size:24px;margin-bottom:4px">የጸሎት ሰዓት · Time to pray</h2><p class="sub" style="margin:0 0 14px">${g[1]} · ${g[2]}</p><p style="font-family:'Noto Serif Ethiopic',serif;font-size:21px;line-height:1.65">${p.am}</p><p style="font-family:'Noto Serif',serif;font-style:italic;font-size:18px">${p.en}</p><button class="gold" id="mclose">አሜን · Amen</button>`;$('modal').hidden=false;$('mclose').onclick=()=>$('modal').hidden=true}
+function route(){const h=location.hash.slice(1);let m;if((m=/^v(\d+)$/.exec(h))&&+m[1]<VERSES.length){cur=+m[1];show();scrollTo({top:0})}else if((m=/^p([0-5])$/.exec(h)))prayerSheet(+m[1]);else return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+window.addEventListener('hashchange',route);
+/* ---------- reminders ---------- */
+let NP={r:DEFAULT_REMINDERS.map(x=>({...x})),l:'b',name:'',on:false};
+try{const x=JSON.parse(localStorage.getItem('dw-np2'));if(x&&Array.isArray(x.r))NP=Object.assign(NP,x)}catch(e){}
+const sortR=()=>NP.r.sort((a,b)=>a.t.localeCompare(b.t));sortR();
+const cfgOk=()=>typeof CONFIG!=='undefined'&&CONFIG.WORKER_URL&&CONFIG.VAPID_PUBLIC;
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+async function savePrefs(){try{localStorage.setItem('dw-np2',JSON.stringify(NP))}catch(e){}
+ try{const c=await caches.open('dw-prefs');await c.put('./prefs.json',new Response(JSON.stringify({name:NP.name,l:NP.l}),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+function nextR(){if(!NP.r.length)return null;const n=new Date(),cur=n.getHours()*60+n.getMinutes();
+ let best=null;for(const r of NP.r){const[h,m]=r.t.split(':').map(Number);let d=h*60+m-cur;if(d<=0)d+=1440;if(!best||d<best.d)best={r,d}}return best}
+const dur=d=>{const h=Math.floor(d/60),m=d%60;return (h?h+' ሰ ':'')+m+' ደ · in '+(h?h+' h ':'')+m+' min'};
+function nRender(){
+ const sorted=NP.r;
+ $('nlist').innerHTML=sorted.length?sorted.map((r,i)=>`<button class="ritem ${r.k}" data-i="${i}" aria-label="Edit ${dwTimeEn(r.t)}"><i></i><span><b>${dwTimeEn(r.t)}</b><small>${dwTimeAm(r.t)} ሰዓት${r.a?' · ⏰ ማንቂያ · Alarm':''}</small></span><span class="chip2">${r.k==='p'?'🙏 ጸሎት · Prayer':'📖 ጥቅስ · Verse'}</span></button>`).join(''):`<p class="sub" style="padding:14px 4px">ምንም ሰዓት የለም። “ሰዓት ጨምር” ወይም “የተመከረ” ይጫኑ። · No times yet. Tap Add a time or Recommended.</p>`;
+ const nx=nextR();
+ $('nnext').innerHTML=nx?`<span class="ic">${nx.r.k==='p'?'🙏':GREET[dwBucket(+nx.r.t.slice(0,2))][0]}</span><span><span>${NP.on?'ቀጣይ · Next':'ሲበራ ቀጣዩ · Next, once on'}</span><b>${dwTimeEn(nx.r.t)} · ${nx.r.k==='p'?'ጸሎት · Prayer':'ጥቅስ · Verse'}</b><span>${dur(nx.d)}</span></span>`:'<span>—</span>';
+ $('non').checked=NP.on;$('nname').value=NP.name||'';
+ [...$('nlang').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===NP.l));
+ let st='';
+ if(!cfgOk())st='⚙️ ማስታወሻ ገና አልተዘጋጀም። · Reminders are not set up on this site yet.';
+ else if(!pushOk()||(isIOS&&!standalone()))st=isIOS?'📲 በiPhone መጀመሪያ መተግበሪያውን ይጫኑ (Add to Home Screen)፣ ከዚያ ከመነሻ ገጹ ይክፈቱት። · On iPhone, install the app first and open it from the Home Screen.':'⚠️ ይህ አሳሽ ማስታወሻ አይደግፍም። · This browser doesn’t support reminders.';
+ else if(Notification.permission==='denied')st='🚫 ማስታወሻ ተከልክሏል፤ በስልኩ Settings ይፍቀዱ። · Notifications are blocked; allow them in your phone’s Settings.';
+ else if(!NP.on)st='ከላይ ያለውን ማብሪያ ያብሩ። · Switch on at the top to start.';
+ $('nstat').textContent=st}
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function api(path,body){const r=await fetch(CONFIG.WORKER_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('server '+r.status);return r.json()}
+async function sync(ask){
+ if(!NP.on)return;
+ if(!cfgOk()||!pushOk()||!swOk){NP.on=false;savePrefs();return nRender()}
+ if(!NP.r.length){toast('ቢያንስ አንድ ሰዓት ይጨምሩ · Add at least one time');NP.on=false;savePrefs();return nRender()}
+ try{if(ask&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){NP.on=false;savePrefs();return nRender()}
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CONFIG.VAPID_PUBLIC)});
+  await api('/sub',{sub:sub.toJSON(),r:dwPack(NP.r),lang:NP.l,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
+  toast(ask?'✅ ማስታወሻ በርቷል · Reminders are on':'✓ ተቀምጧል · Saved')}catch(e){console.log(e);toast('ስህተት — እንደገና ይሞክሩ · Something went wrong, please try again')}}
+let syncT;const change=()=>{sortR();savePrefs();nRender();clearTimeout(syncT);syncT=setTimeout(()=>sync(false),900)};
+$('non').onchange=async e=>{if(e.target.checked){NP.on=true;savePrefs();nRender();await sync(true);nRender()}
+ else{NP.on=false;savePrefs();nRender();try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await api('/unsub',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(_){}toast('ጠፍቷል · Reminders off')}};
+$('nlang').onclick=e=>{const b=e.target.closest('button');if(!b)return;NP.l=b.dataset.l;change()};
+$('nname').oninput=e=>{NP.name=e.target.value.trim();clearTimeout(syncT);syncT=setTimeout(()=>{savePrefs();nRender()},500)};
+$('nreset').onclick=()=>{NP.r=DEFAULT_REMINDERS.map(x=>({...x}));change();toast('9 · 11 · 1 · 3 · 6 · 9')};
+function editSheet(i){const isNew=i<0,r=isNew?{t:(()=>{const d=new Date();return String((d.getHours()+1)%24).padStart(2,'0')+':00'})(),k:'v',a:0}:{...NP.r[i]};
+ const draw=()=>{$('mbox').innerHTML=`<h2 style="font-size:24px;margin-bottom:12px">${isNew?'＋ አዲስ ሰዓት · New time':'✎ ሰዓት ቀይር · Edit time'}</h2>
+  <input type="time" id="et" class="field tbig" value="${r.t}" style="width:100%;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)">
+  <p class="sub" id="eta" style="margin:6px 0 0">${dwTimeAm(r.t)} ሰዓት</p>
+  <div class="kinds"><button data-k="v" aria-pressed="${r.k==='v'}"><b>📖</b>ጥቅስና ምክር<br>Verse &amp; advice</button><button data-k="p" aria-pressed="${r.k==='p'}"><b>🙏</b>የጸሎት ማስታወሻ<br>Prayer reminder</button></div>
+  <label class="arow"><input type="checkbox" id="ea" ${r.a?'checked':''}><span><b>⏰ ማንቂያ · Alarm style</b><br><small style="color:var(--mute)">እስኪነኩት ድረስ በስክሪኑ ላይ ይቆያል፣ በAndroid ጠንክሮ ይንዘረዘራል። · Stays on screen until you tap it, with a strong vibration on Android.</small></span></label>
+  <div class="acts" style="justify-content:space-between;margin-top:18px">${isNew?'<span></span>':'<button class="ghost" id="edel" style="color:#c8312b">🗑 ሰርዝ · Delete</button>'}<span style="display:flex;gap:8px"><button class="ghost" id="ecan">ይቅር · Cancel</button><button class="gold" id="esave" style="background:var(--wine);color:#fff">አስቀምጥ · Save</button></span></div>`;
+  $('modal').hidden=false;
+  $('et').oninput=e=>{r.t=e.target.value||r.t;$('eta').textContent=dwTimeAm(r.t)+' ሰዓት'};
+  $('mbox').querySelector('.kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;r.k=b.dataset.k;[...b.parentElement.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('ea').onchange=e=>{r.a=e.target.checked?1:0};
+  $('ecan').onclick=()=>$('modal').hidden=true;
+  if($('edel'))$('edel').onclick=()=>{NP.r.splice(i,1);$('modal').hidden=true;change()};
+  $('esave').onclick=()=>{if(!/^\d\d:\d\d$/.test(r.t))return;const dup=NP.r.findIndex((x,j)=>x.t===r.t&&j!==i);if(dup>=0)return toast('ይህ ሰዓት አስቀድሞ አለ · That time is already in your list');
+   if(isNew){if(NP.r.length>=12)return toast('እስከ 12 ሰዓቶች · Up to 12 times');NP.r.push(r)}else NP.r[i]=r;$('modal').hidden=true;change()}};
+ draw()}
+$('nadd').onclick=()=>editSheet(-1);
+$('nlist').onclick=e=>{const b=e.target.closest('.ritem');if(b)editSheet(+b.dataset.i)};
+$('ntest').onclick=async()=>{const nx=nextR(),r=nx?{...nx.r,i:NP.r.indexOf(nx.r)}:{t:'09:00',k:'v',i:0},n=dwNote(r,NP.l,NP.name,new Date());
+ try{if(swOk&&pushOk()&&Notification.permission!=='denied'){if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw 0;const reg=await navigator.serviceWorker.ready;await reg.showNotification(n.title,{body:n.body,icon:'icon-192.png',badge:'icon-192.png',tag:n.tag,renotify:true,requireInteraction:!!r.a,vibrate:r.a?[500,250,500,250,900]:[180,80,180],data:{url:n.url},actions:[{action:'open',title:r.k==='p'?'🙏 ጸልይ · Pray':'📖 አንብብ · Read'},{action:'amen',title:'✓ አሜን · Amen'}]});return}}catch(e){}
+ $('mbox').innerHTML=`<p class="sub" style="margin:0 0 8px">ናሙና · Preview</p><h2 style="font-size:20px;margin-bottom:8px">${esc(n.title)}</h2><p style="white-space:pre-line;text-align:start">${esc(n.body)}</p><button class="gold" id="mclose">እሺ · OK</button>`;$('modal').hidden=false;$('mclose').onclick=()=>$('modal').hidden=true};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+setInterval(()=>{if(!document.hidden)nRender()},30000);
+$('wurl').textContent=location.href.split('#')[0].replace(/index\.html$/,'')+'wallpaper-[1–31].jpg';
+show();route();savePrefs();nRender();
 if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 40px "Noto Serif Ethiopic"','ቃል'),document.fonts.load('italic 30px "Noto Serif"','Word')]).then(drawThumbs,()=>{});
 }
 </script>
