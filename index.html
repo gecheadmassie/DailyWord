@@ -321,7 +321,16 @@ async function sync(ask){
   await api('/sub',{sub:sub.toJSON(),r:dwPack(NP.r),lang:NP.l,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
   toast(ask?'✅ ማስታወሻ በርቷል · Reminders are on':'✓ ተቀምጧል · Saved')}catch(e){console.log(e);toast('ስህተት — እንደገና ይሞክሩ · Something went wrong, please try again')}}
 let syncT;const change=()=>{sortR();savePrefs();nRender();clearTimeout(syncT);syncT=setTimeout(()=>sync(false),900)};
-$('non').onchange=async e=>{if(e.target.checked){NP.on=true;savePrefs();nRender();await sync(true);nRender()}
+function whyOff(){
+ let t,b;
+ if(!cfgOk()){t='⚙️ ማስታወሻው ገና አልተገናኘም · Reminders aren’t connected yet';b='መተግበሪያው ማስታወሻ የሚልከውን አገልጋይ (server) አላገኘም። የመተግበሪያው ባለቤት የማዋቀሪያ መመሪያውን (Cloudflare, GitHub secrets, config.js) ሲጨርስ እዚህ ማብራት ይቻላል። · The app can’t find the reminder server yet. Once the app owner finishes the setup guide (Cloudflare, GitHub secrets, config.js), this switch will turn on.'}
+ else if(isIOS&&!standalone()){t='📲 መጀመሪያ ይጫኑ · Install first';b='በiPhone ማስታወሻ የሚሠራው መተግበሪያው ሲጫን ብቻ ነው፦ Safari → Share → Add to Home Screen፤ ከዚያ ከመነሻ ገጹ ይክፈቱት። · On iPhone, reminders only work in the installed app: Safari → Share → Add to Home Screen, then open it from the icon.'}
+ else if(!pushOk()){t='⚠️ አይደገፍም · Not supported';b='ይህ አሳሽ ማስታወሻ አይደግፍም። Chrome (Android) ወይም Safari (iPhone, iOS 16.4+) ይጠቀሙ። · This browser can’t receive reminders. Use Chrome on Android or Safari on iPhone (iOS 16.4+).'}
+ else if(Notification.permission==='denied'){t='🚫 ማስታወሻ ተከልክሏል · Notifications blocked';b='በስልኩ Settings → Notifications → ዕለታዊ ቃል ይፍቀዱ፤ ከዚያ እንደገና ይሞክሩ። · Allow them in Settings → Notifications → Daily Word, then try again.'}
+ else return false;
+ $('mbox').innerHTML=`<h2 style="font-size:22px;margin-bottom:10px">${t}</h2><p style="text-align:start;font-size:16px">${b}</p><button class="gold" id="mclose">እሺ · OK</button>`;$('modal').hidden=false;$('mclose').onclick=()=>$('modal').hidden=true;return true}
+$('non').onchange=async e=>{if(e.target.checked&&(!swOk&&cfgOk()&&pushOk()&&!(isIOS&&!standalone())?false:whyOff())){e.target.checked=false;return}
+ if(e.target.checked){NP.on=true;savePrefs();nRender();await sync(true);nRender()}
  else{NP.on=false;savePrefs();nRender();try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await api('/unsub',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(_){}toast('ጠፍቷል · Reminders off')}};
 $('nlang').onclick=e=>{const b=e.target.closest('button');if(!b)return;NP.l=b.dataset.l;change()};
 $('nname').oninput=e=>{NP.name=e.target.value.trim();clearTimeout(syncT);syncT=setTimeout(()=>{savePrefs();nRender()},500)};
