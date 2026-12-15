@@ -219,7 +219,7 @@ function eth(dt){const y0=dt.getFullYear(),m0=dt.getMonth()+1,d0=dt.getDate(),a=
 const dayIdx=()=>dwDayIdx(new Date());
 let cur=dayIdx(),style=0;
 try{if(localStorage.getItem('dw-rand')==='1'){$('rand').checked=true;cur=Math.floor(Math.random()*VERSES.length)}const s=+localStorage.getItem('dw-style');if(s>=0&&s<4)style=s}catch(e){}
-function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3500)}
+function toast(m,ms){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),ms||3500)}
 function show(){const v=VERSES[cur],t=today(),[y,m,d]=eth(t);
  $('date').textContent=`${MON[m-1]} ${d} ቀን ${y} ዓ.ም · ${t.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}`;
  $('theme').textContent=TH[v.th].join(' · ');$('am').textContent=v.am;$('ra').textContent=v.ra;$('en').textContent=v.en;$('re').textContent=v.re;$('aa').textContent=v.aa;$('ae').textContent=v.ae;
@@ -310,16 +310,23 @@ function nRender(){
  else if(!NP.on)st='ከላይ ያለውን ማብሪያ ያብሩ። · Switch on at the top to start.';
  $('nstat').textContent=st}
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
-async function api(path,body){const r=await fetch(CONFIG.WORKER_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('server '+r.status);return r.json()}
+async function api(path,body){let r;try{r=await fetch(CONFIG.WORKER_URL.trim().replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error('cannot reach server')}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error('server '+r.status+(j.error?' '+j.error:''));return j}
+const sameKey=(sub,k)=>{try{const a=new Uint8Array(sub.options.applicationServerKey||[]);if(!a.length)return true;return a.length===k.length&&a.every((x,i)=>x===k[i])}catch(e){return true}};
+async function getSub(reg){const key=b64u(CONFIG.VAPID_PUBLIC.trim());let sub=await reg.pushManager.getSubscription();
+ if(sub&&!sameKey(sub,key)){try{await sub.unsubscribe()}catch(e){}sub=null}
+ if(!sub){try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+  catch(e){const old=await reg.pushManager.getSubscription();if(old){try{await old.unsubscribe()}catch(_){}}
+   try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}catch(e2){throw new Error('phone refused: '+(e2.name||'')+' '+(e2.message||''))}}}
+ return sub}
 async function sync(ask){
  if(!NP.on)return;
  if(!cfgOk()||!pushOk()||!swOk){NP.on=false;savePrefs();return nRender()}
  if(!NP.r.length){toast('ቢያንስ አንድ ሰዓት ይጨምሩ · Add at least one time');NP.on=false;savePrefs();return nRender()}
  try{if(ask&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){NP.on=false;savePrefs();return nRender()}
-  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
-  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CONFIG.VAPID_PUBLIC)});
+  const reg=await navigator.serviceWorker.ready;const sub=await getSub(reg);
   await api('/sub',{sub:sub.toJSON(),r:dwPack(NP.r),lang:NP.l,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
-  toast(ask?'✅ ማስታወሻ በርቷል · Reminders are on':'✓ ተቀምጧል · Saved')}catch(e){console.log(e);toast('ስህተት — እንደገና ይሞክሩ · Something went wrong, please try again')}}
+  toast(ask?'✅ ማስታወሻ በርቷል · Reminders are on':'✓ ተቀምጧል · Saved')}catch(e){console.log(e);toast('ስህተት · Something went wrong: '+((e&&e.message)||e),9000)}}
 let syncT;const change=()=>{sortR();savePrefs();nRender();clearTimeout(syncT);syncT=setTimeout(()=>sync(false),900)};
 function whyOff(){
  let t,b;
