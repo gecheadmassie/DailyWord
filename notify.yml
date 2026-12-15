@@ -2,7 +2,7 @@ name: Send reminders
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may start it a few minutes late; nothing is missed)
+    - cron: "*/5,10,15,20 * * * *"   # every 15 minutes (GitHub may start it a few minutes late; nothing is missed)
   workflow_dispatch:
     inputs:
       test:
