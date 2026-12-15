@@ -1,6 +1,6 @@
 // Daily Word service worker: offline support + reminder notifications.
 // Change VERSION whenever you upload a new index.html or verses.js, so phones pick up the update.
-const VERSION = 'dailyword-v6';
+const VERSION = 'dailyword-v7';
 importScripts('verses.js');
 const CORE = ['./', './index.html', './verses.js', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './dw-sans-400.woff2', './dw-sans-600.woff2', './dw-sans-800.woff2', './dw-serif-eth-700.woff2', './dw-serif-400.woff2', './dw-serif-400i.woff2', './dw-serif-700.woff2'];
 
@@ -35,7 +35,9 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) {}
   e.waitUntil(prefs().then(p => {
-    const r = { t: d.t || '09:00', k: d.k === 'p' ? 'p' : 'v', i: d.i || 0 };
+    // Greeting and prayer follow the phone's local time at the moment the notification arrives.
+    const now = new Date(), hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const r = { t: hhmm, k: d.k === 'p' ? 'p' : 'v', i: d.i || 0 };
     const n = dwNote(r, p.l || d.l || 'b', p.name || '', new Date());
     const alarm = !!d.a;
     return self.registration.showNotification(n.title, {
