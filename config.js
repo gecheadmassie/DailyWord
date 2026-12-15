@@ -2,5 +2,5 @@
    Both values are safe to be public. Never put the PRIVATE key here. */
 const CONFIG={
   WORKER_URL: "https://dailyword-push.gecheadmassie.workers.dev",
-  VAPID_PUBLIC: "BBVXNeCzKlxYxhZE5TCrRzPGp5FcVeUJ7L10ZOMOfHbSozqk8eiU-qJ_CDGDCS_VQsGNoUgvvgwZoWc9GfiXVRk"
+  VAPID_PUBLIC: "BM0iSn4z6uspWvQquNOpF7Ou--TPyFmR3PtpV4efJ5szdzLNmcOSqvMJXuNxsfMepxyCvTee720gQrY5IQqxDPg"
 };
